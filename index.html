@@ -2946,10 +2946,10 @@ document.getElementById('submitBtn').addEventListener('click', async function() 
   // Reset for new question
   currentQuestion = question;
   currentAnswerLevel = 'standard'; // Default to standard
-  aiUsed = { groq: false, chatgpt: true };
+  aiUsed = { groq: true, chatgpt: false };
   
   // Call API with ChatGPT and standard depth
-  await getAnswer('chatgpt', 'standard');
+  await getAnswer('groq', 'standard');
 });
 
 document.getElementById('closeModal').addEventListener('click', function() {
