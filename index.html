@@ -1067,7 +1067,7 @@ body.simple-mode .glass-card {
 </div>
 <div class="border-t border-gray-300 px-2 py-1.5 bg-gray-50">
   <p class="text-center text-xs text-gray-600">
-    <span class="text-orange-600 font-semibold">ChatGpt</span> • <span class="text-orange-600 font-semibold">Groq</span>
+    <span class="text-orange-600 font-semibold">Gemini</span> • <span class="text-orange-600 font-semibold">Groq</span>
     <span class="text-gray-400 mx-1">|</span>
     <strong>NIC KKR</strong>
     <span class="text-gray-400 mx-1">|</span>
@@ -1290,7 +1290,7 @@ class="text-left p-2 md:p-3 bg-white hover:bg-orange-50 border-2 border-orange-2
         <select id="aiSelector"
                 class="compact-dropdown"
                 onchange="retryWithAI(this.value)">
-          <option value="chatgpt">ChatGPT</option>
+          <option value="gemini">Gemini</option>
           <option value="groq selected" >Groq Llama</option>
         </select>
       </div>
@@ -1479,7 +1479,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let selectedQueryType = 'custom';
     let aiUsed = {
       groq: false,
-      chatgpt: false
+      gemini: false
     };
     
     // User-level specific prompt instructions with ENHANCED FORMATTING
@@ -1535,12 +1535,12 @@ document.addEventListener('DOMContentLoaded', function () {
       
       const loadingMessages = {
         groq: '⚡ Groq is processing at lightning speed...',
-        chatgpt: '🤖 ChatGPT is analyzing deeply...'
+        gemini: '🤖 Google Gemini is analyzing deeply...'
       };
       
       const providerNames = {
         groq: '🚀 Groq Llama 3.3',
-        chatgpt: '🤖 ChatGPT GPT-4o'
+        gemini: '🤖 Google Gemini'
       };
       
       document.getElementById('modalQuestion').textContent = currentQuestion;
@@ -1788,12 +1788,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function updateModalHeader(provider) {
       const icons = {
         groq: '🚀',
-        chatgpt: '🤖'
+        gemini: '🤖'
       };
       
       const names = {
         groq: 'Groq Llama 3.3',
-        chatgpt: 'ChatGPT GPT-4o'
+        gemini: 'Google Gemini'
       };
       
       const header = document.querySelector('#aiModal .bg-gradient-to-r h2');
@@ -2946,9 +2946,9 @@ document.getElementById('submitBtn').addEventListener('click', async function() 
   // Reset for new question
   currentQuestion = question;
   currentAnswerLevel = 'standard'; // Default to standard
-  aiUsed = { groq: true, chatgpt: false };
+  aiUsed = { groq: true, gemini: false };
   
-  // Call API with ChatGPT and standard depth
+  // Call API with Gemini and standard depth
   await getAnswer('groq', 'standard');
 });
 
@@ -3066,7 +3066,7 @@ document.getElementById('closeBtn').addEventListener('click', function() {
         input.style.backgroundColor = '';
         console.log('🚀 Auto-submitting question now...');
         // Trigger the answer
-        getAnswer('chatgpt', 'standard');
+        getAnswer('gemini', 'standard');
       }, 800);  // 800ms delay to show the question briefly
     }
     
@@ -3379,7 +3379,7 @@ lastQuestion = question; // Track for retry
   addTypingIndicator();
   
   // Call existing getAnswer function but display in chat
-  getAnswerForChat('chatgpt', 'standard');
+  getAnswerForChat('gemini', 'standard');
 }
 
 function addChatMessage(text, type) {
